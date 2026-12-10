@@ -11,7 +11,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - name: Unpack project zip (if present)
         run: |
@@ -40,7 +40,7 @@ jobs:
           python3 -c "import cryptography" 2>/dev/null || pip install --break-system-packages cryptography || pip install cryptography
           python3 tools/encrypt_seed.py
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: "17"
@@ -124,7 +124,7 @@ jobs:
             unzip -l "$f" | grep -i "libaether" || echo "::warning::libaether.so not found in $f"
           done
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: AlvlIRm-VPN-apks
           path: AlvlIRm-VPN-*.apk
